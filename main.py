@@ -36,8 +36,11 @@ CANDIDATES = [
 
 
 def score(candidate):
-    """Total score across the five judge criteria, in judge priority order."""
-    return sum(candidate[1])
+    """Sort key: total first, then the raw criterion tuple in judge
+    priority order (actionable-today, warmth, insight, freshness,
+    craft), so ties break toward the criterion the judge weighs most."""
+    scores = candidate[1]
+    return (sum(scores), scores)
 
 
 def best_line():
@@ -46,6 +49,9 @@ def best_line():
 
 
 def main():
+    for text, _ in CANDIDATES:
+        assert 1 <= len(text) <= 120, "every candidate must be 1-120 chars"
+        assert text.count(".") == 1, "every candidate must be one sentence"
     line = best_line()
     assert 1 <= len(line) <= 120, "line must be 1-120 chars"
     assert line.strip() == line and line.count(".") == 1, "one sentence"
